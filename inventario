@@ -1,0 +1,22 @@
+inventario = [["A00", "Resistencias", 0, 500], 
+              ["A01", "Capacitores", 0, 400], 
+              ["A02", "Inductores", 0, 300], 
+              ["A03", "Conectores", 0, 100], 
+              ["A04", "Baterias", 0, 50]]
+
+for fila in inventario:
+    articulo = fila[1]
+    fila[2] = int(input(f"Ingrese el stock actual de {articulo}: "))
+
+def calculo_pedido(stock_actual, stock_minimo):
+    if stock_actual < stock_minimo:
+        pedido = stock_minimo - stock_actual
+        return pedido
+    elif stock_actual >= stock_minimo:
+        pedido = 0
+        return pedido
+
+print()
+for codigo, articulo, cantidad_actual, cantidad_minima in inventario:
+    resumen_pedido = calculo_pedido(cantidad_actual, cantidad_minima)
+    print(f"Codigo {codigo} | Pedido minimo de {articulo} es de {resumen_pedido} unidades.")
